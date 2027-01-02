@@ -50,7 +50,7 @@ class RolePermissionSeeder extends Seeder
             ]);
         }
 
-        
+
         app(PermissionRegistrar::class)->forgetCachedPermissions();
 
 
@@ -73,9 +73,9 @@ class RolePermissionSeeder extends Seeder
 
 
         $users = [
-            'admin' => ['name' => 'مدير المنصة', 'email' => 'admin@nabd.test'],
-            'staff' => ['name' => 'رنا', 'email' => 'staff@nabd.test'],
-            'donor' => ['name' => 'علي', 'email' => 'donor@nabd.test'],
+            'admin' => ['name' => 'مدير المنصة', 'email' => 'admin@nabd.test', 'phone' => '0900000001'],
+            'staff' => ['name' => 'رنا', 'email' => 'staff@nabd.test', 'phone' => '0900000002'],
+            'donor' => ['name' => 'علي', 'email' => 'donor@nabd.test', 'phone' => '0900000003'],
         ];
 
         foreach ($users as $roleName => $data) {
@@ -83,6 +83,7 @@ class RolePermissionSeeder extends Seeder
                 ['email' => $data['email']],
                 [
                     'name'     => $data['name'],
+                    'phone'    => $data['phone'],
                     'password' => Hash::make('password'),
                 ]
             );
