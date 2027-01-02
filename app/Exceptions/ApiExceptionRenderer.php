@@ -34,6 +34,7 @@ class ApiExceptionRenderer
                 422,
                 $exception->data,
             ),
+            $exception instanceof InvalidCredentialsException => ApiResponse::error($exception->getMessage(), 401),
             $exception instanceof AuthenticationException => ApiResponse::error('يجب تسجيل الدخول أولاً.', 401),
             $exception instanceof HttpExceptionInterface => ApiResponse::error(
                 $this->messageFor($exception->getStatusCode()),

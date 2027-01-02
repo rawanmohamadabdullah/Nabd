@@ -59,7 +59,8 @@ it('returns 401 for wrong credentials', function (): void {
 
     $this->postJson('/api/v1/login', ['email' => $donor->email, 'password' => 'wrong'])
         ->assertUnauthorized()
-        ->assertJsonPath('status', false);
+        ->assertJsonPath('status', false)
+        ->assertJsonPath('message', 'بيانات الدخول غير صحيحة.');
 });
 
 it('refuses staff on the donor API', function (): void {

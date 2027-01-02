@@ -2,8 +2,8 @@
 
 namespace App\Services;
 
+use App\Exceptions\InvalidCredentialsException;
 use App\Models\User;
-use Illuminate\Auth\AuthenticationException;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -36,7 +36,7 @@ class AuthService
     /**
      * @return array{user: User, token: string}
      *
-     * @throws AuthenticationException when the credentials are wrong
+     * @throws InvalidCredentialsException when the credentials are wrong
      * @throws AccessDeniedHttpException when the account is not a donor
      */
     public function loginDonor(string $email, string $password): array
@@ -44,7 +44,7 @@ class AuthService
         $user = User::where('email', $email)->first();
 
         if (! $user || ! Hash::check($password, $user->password)) {
-            throw new AuthenticationException;
+            throw new InvalidCredentialsException;
         }
 
         if (! $user->hasRole('donor')) {
