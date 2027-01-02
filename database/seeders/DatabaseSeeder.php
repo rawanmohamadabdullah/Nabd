@@ -2,6 +2,8 @@
 
 namespace Database\Seeders;
 
+use App\Models\BloodBank;
+use App\Models\City;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
@@ -15,13 +17,23 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        $this->call([RolePermissionSeeder::class]);
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        // بيانات أولية للاختبار
+        $city = City::firstOrCreate(['name' => 'مدينة 1']);
 
-        $this->call([RolePermissionSeeder::class,]);
+        $bank = BloodBank::firstOrCreate(
+            ['name' => 'بنك دم مستشفى المدينة'],
+            [
+                'city_id' => $city->id,
+                'address' => 'الشارع الرئيسي',
+                'phone' => '0110000000',
+                'opens_at' => '08:00',
+                'closes_at' => '16:00',
+                'donors_per_slot' => 3,
+            ],
+        );
+
+        User::where('email', 'staff@nabd.test')->update(['blood_bank_id' => $bank->id]);
     }
 }
